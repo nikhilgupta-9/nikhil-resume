@@ -368,7 +368,20 @@
 
       /* ---------- Print adjustments ---------- */
       @media print {
+        /* Keep colours (skill chips, accents, icons) when printing. */
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        /* A flex body stops some browsers (Safari above all) from
+           splitting the CV across pages, so printing gives one cut-off
+           page. Print as a plain block instead. */
+        html,
         body {
+          display: block;
+          height: auto;
+          min-height: 0;
           background-color: white;
           padding: 0;
         }
@@ -382,6 +395,26 @@
           width: 100%;
           min-height: 0;
           padding: 0;
+        }
+
+        /* Big sections may break across pages; only small entries and
+           headings stay together. */
+        .section-block.page-break {
+          break-inside: auto;
+          page-break-inside: auto;
+        }
+
+        .section-title,
+        .job-header,
+        .project-subheader,
+        .project-title-row {
+          break-after: avoid;
+          page-break-after: avoid;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
         }
 
         .no-print {
@@ -528,7 +561,8 @@
           <div class="skills-group">
             <div class="skill-category">Security &amp; Authentication</div>
             <div class="skill-list">
-              <span class="skill-item">Google OAuth 2.0</span>
+              <span class="skill-item">Google Sign-In (OAuth 2.0)</span>
+              <span class="skill-item">Apple Sign-In</span>
               <span class="skill-item">Biometric Auth</span>
               <span class="skill-item">SMS/Email OTP</span>
               <span class="skill-item">JWT</span>
@@ -536,9 +570,17 @@
           </div>
 
           <div class="skills-group">
+            <div class="skill-category">Maps &amp; Location</div>
+            <div class="skill-list">
+              <span class="skill-item">Google Maps API</span>
+              <span class="skill-item">Google Places (Nearby Search)</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
             <div class="skill-category">Integrations &amp; Tools</div>
             <div class="skill-list">
-              <span class="skill-item">OCR Document Verification</span>
+              <span class="skill-item">OCR (Document &amp; KYC Verification)</span>
               <span class="skill-item">ABDM / ABHA APIs</span>
               <span class="skill-item">WebRTC</span>
               <span class="skill-item">Razorpay</span>
